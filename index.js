@@ -22,7 +22,34 @@ const args = process.argv.slice(2);
 const command = args[0];
 
 switch (command) {
-case 'add':    const newTask = args.slice(1).join(' ');    if (!newTask) {      console.log('Usage: node index.js add "task description"');    } else {      const tasks_add = loadTasks();      tasks_add.push({ text: newTask, done: false });      saveTasks(tasks_add);      console.log(`✓ Added: ${newTask}`);    }    break;
+  case 'add':
+    const newTask = args.slice(1).join(' ');
+    if (!newTask) {
+      console.log('Usage: node index.js add "task description"');
+    } else {
+      const tasks_add = loadTasks();
+      tasks_add.push({ text: newTask, done: false });
+      saveTasks(tasks_add);
+      console.log(`✓ Added: ${newTask}`);
+    }
+    break;
+
+  case 'done':
+    const taskNum = parseInt(args[1]);
+    if (!taskNum) {
+      console.log('Usage: node index.js done <task-number>');
+    } else {
+      const tasks_done = loadTasks();
+      if (taskNum < 1 || taskNum > tasks_done.length) {
+        console.log(`Task ${taskNum} not found`);
+      } else {
+        tasks_done[taskNum - 1].done = true;
+        saveTasks(tasks_done);
+        console.log(`✓ Marked as done: ${tasks_done[taskNum - 1].text}`);
+      }
+    }
+    break;
+
   case 'list':
     const tasks = loadTasks();
     if (tasks.length === 0) {
@@ -38,7 +65,7 @@ case 'add':    const newTask = args.slice(1).join(' ');    if (!newTask) {      
   default:
     console.log('Task Manager CLI');
     console.log('Commands:');
-    console.log('  list - Show all tasks');
-    console.log('');
-    console.log('More commands coming soon...');
+    console.log('  add <task>  - Add a new task');
+    console.log('  done <num>  - Mark task as done');
+    console.log('  list        - Show all tasks');
 }
