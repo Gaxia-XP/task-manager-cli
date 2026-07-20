@@ -50,6 +50,22 @@ switch (command) {
     }
     break;
 
+  case 'delete':
+    const deleteNum = parseInt(args[1]);
+    if (!deleteNum) {
+      console.log('Usage: node index.js delete <task-number>');
+    } else {
+      const tasks_del = loadTasks();
+      if (deleteNum < 1 || deleteNum > tasks_del.length) {
+        console.log(`Task ${deleteNum} not found`);
+      } else {
+        const deleted = tasks_del.splice(deleteNum - 1, 1);
+        saveTasks(tasks_del);
+        console.log(`✓ Deleted: ${deleted[0].text}`);
+      }
+    }
+    break;
+
   case 'list':
     const tasks = loadTasks();
     if (tasks.length === 0) {
@@ -65,7 +81,8 @@ switch (command) {
   default:
     console.log('Task Manager CLI');
     console.log('Commands:');
-    console.log('  add <task>  - Add a new task');
-    console.log('  done <num>  - Mark task as done');
-    console.log('  list        - Show all tasks');
+    console.log('  add <task>    - Add a new task');
+    console.log('  done <num>    - Mark task as done');
+    console.log('  delete <num>  - Delete a task');
+    console.log('  list          - Show all tasks');
 }
