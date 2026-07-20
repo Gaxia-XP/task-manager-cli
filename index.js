@@ -22,6 +22,7 @@ const args = process.argv.slice(2);
 const command = args[0];
 
 switch (command) {
+case 'add':    const newTask = args.slice(1).join(' ');    if (!newTask) {      console.log('Usage: node index.js add "task description"');    } else {      const tasks_add = loadTasks();      tasks_add.push({ text: newTask, done: false });      saveTasks(tasks_add);      console.log(`✓ Added: ${newTask}`);    }    break;
   case 'list':
     const tasks = loadTasks();
     if (tasks.length === 0) {
