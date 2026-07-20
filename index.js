@@ -1,0 +1,43 @@
+const fs = require('fs');
+const path = require('path');
+
+const TASKS_FILE = path.join(__dirname, 'tasks.json');
+
+// Load tasks from file
+function loadTasks() {
+  if (!fs.existsSync(TASKS_FILE)) {
+    return [];
+  }
+  const data = fs.readFileSync(TASKS_FILE, 'utf8');
+  return JSON.parse(data);
+}
+
+// Save tasks to file
+function saveTasks(tasks) {
+  fs.writeFileSync(TASKS_FILE, JSON.stringify(tasks, null, 2));
+}
+
+// Main CLI logic
+const args = process.argv.slice(2);
+const command = args[0];
+
+switch (command) {
+  case 'list':
+    const tasks = loadTasks();
+    if (tasks.length === 0) {
+      console.log('No tasks yet. Add one with: node index.js add "your task"');
+    } else {
+      tasks.forEach((task, i) => {
+        const status = task.done ? '✓' : ' ';
+        console.log(`[${status}] ${i + 1}. ${task.text}`);
+      });
+    }
+    break;
+
+  default:
+    console.log('Task Manager CLI');
+    console.log('Commands:');
+    console.log('  list - Show all tasks');
+    console.log('');
+    console.log('More commands coming soon...');
+}

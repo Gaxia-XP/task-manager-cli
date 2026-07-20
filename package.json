@@ -1,0 +1,12 @@
+{
+  "name": "task-manager-cli",
+  "version": "1.0.0",
+  "description": "Simple task manager for git practice",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["cli", "task", "practice"],
+  "author": "",
+  "license": "MIT"
+}
