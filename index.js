@@ -78,6 +78,18 @@ switch (command) {
     }
     break;
 
+  case 'stats':
+    const tasks_stats = loadTasks();
+    const total = tasks_stats.length;
+    const done = tasks_stats.filter(t => t.done).length;
+    const pending = total - done;
+
+    console.log('Task Statistics:');
+    console.log(`  Total: ${total}`);
+    console.log(`  Done: ${done}`);
+    console.log(`  Pending: ${pending}`);
+    break;
+
   default:
     console.log('Task Manager CLI');
     console.log('Commands:');
@@ -85,4 +97,5 @@ switch (command) {
     console.log('  done <num>    - Mark task as done');
     console.log('  delete <num>  - Delete a task');
     console.log('  list          - Show all tasks');
+    console.log('  stats         - Show task statistics');
 }
